@@ -69,6 +69,3 @@ def read_words_from_file(filename, num_words):
 
     return list_of_words
 
-
-print(read_words_from_file('pan-tadeusz.txt', 50))
-print(len(read_words_from_file('pan-tadeusz.txt', 50)))
