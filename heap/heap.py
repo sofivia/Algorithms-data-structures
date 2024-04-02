@@ -1,12 +1,11 @@
 class Heap:
-    def __init__(self, nodes_list = None, num_nodes = 2):
+    def __init__(self, nodes_list=None, num_nodes=2):
         if not nodes_list:
-            self.heap = [];
+            self.heap = []
         else:
             self.heap = nodes_list
 
         self.nodes = num_nodes
-
 
     def add_element(self, element):
         self.heap.append(element)
@@ -23,25 +22,25 @@ class Heap:
         return max_el
 
     def heap_to_up(self, ind):
-        parent_ind = (ind - 1) // 2
+        parent_ind = (ind - 1) // self.nodes
         while ind > 0 and self.heap[ind] > self.heap[parent_ind]:
             self.heap[ind], self.heap[parent_ind] = self.heap[parent_ind], self.heap[ind]
             ind = parent_ind
-            parent_ind = (ind - 1) // 2
+            parent_ind = (ind - 1) // self.nodes
 
     def heap_to_down(self, ind):
-        left_child_ind = 2 * ind + 1
-        right_child_ind = 2 * ind + 2
-        max = ind
+        while True:
+            max = ind
+            for i in range(1, self.nodes + 1):
+                child_ind = self.nodes * ind + i
+                if child_ind < len(self.heap) and self.heap[child_ind] > self.heap[max]:
+                    max = child_ind
 
-        if left_child_ind < len(self.heap) and self.heap[left_child_ind] > self.heap[max]:
-            max = left_child_ind
-        if right_child_ind < len(self.heap) and self.heap[right_child_ind] > self.heap[max]:
-            max = right_child_ind
-
-        if max != ind:
-            self.heap[ind], self.heap[max] = self.heap[max], self.heap[ind]
-            self.heap_to_down(max)
+            if max != ind:
+                self.heap[ind], self.heap[max] = self.heap[max], self.heap[ind]
+                ind = max
+            else:
+                break
 
     def print_level_order(self):
         if len(self.heap) == 0:
@@ -49,14 +48,36 @@ class Heap:
             return
 
         ind = 0
-        while 2**ind - 1 < len(self.heap):
-            levels_number = range(2**ind - 1, min(2**(ind + 1) - 1, len(self.heap)))
+        while self.nodes ** ind - 1 < len(self.heap):
+            levels_number = range(self.nodes ** ind - 1, min(self.nodes ** (ind + 1) - 1, len(self.heap)))
             level_elem = [self.heap[i] for i in levels_number]
             print("Level", ind, ": ", end="")
             for elem in level_elem:
                 print(elem, end=" ")
             print()
             ind += 1
+
+
+
+max_heap = Heap([], 5)
+
+
+max_heap.add_element(1)
+max_heap.add_element(2)
+max_heap.add_element(5)
+max_heap.add_element(6)
+max_heap.add_element(25)
+max_heap.add_element(5)
+max_heap.add_element(10)
+max_heap.add_element(20)
+max_heap.add_element(50)
+max_heap.add_element(3)
+max_heap.add_element(30)
+max_heap.add_element(0)
+
+
+
+max_heap.print_level_order()
 
 
 max_heap = Heap()
