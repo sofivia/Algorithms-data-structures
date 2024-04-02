@@ -42,20 +42,24 @@ class Heap:
             else:
                 break
 
-    def print_level_order(self):
+
+    def print_heap(self):
         if len(self.heap) == 0:
             print("Heap is empty.")
             return
-
+        
         ind = 0
-        while self.nodes ** ind - 1 < len(self.heap):
-            levels_number = range(self.nodes ** ind - 1, min(self.nodes ** (ind + 1) - 1, len(self.heap)))
-            level_elem = [self.heap[i] for i in levels_number]
+        current_index = 0
+        
+        while len(self.heap) - current_index > 0:
+            level_num = self.nodes ** ind
+            level_elements = [self.heap[i] for i in range(current_index, min(current_index + level_num, len(self.heap)-1))]
             print("Level", ind, ": ", end="")
-            for elem in level_elem:
+            for elem in level_elements:
                 print(elem, end=" ")
             print()
             ind += 1
+            current_index += level_num
 
 
 
@@ -74,15 +78,6 @@ max_heap.add_element(50)
 max_heap.add_element(3)
 max_heap.add_element(30)
 max_heap.add_element(0)
-
-
-
-max_heap.print_level_order()
-
-
-max_heap = Heap()
-
-
 max_heap.add_element(1)
 max_heap.add_element(2)
 max_heap.add_element(5)
@@ -95,7 +90,22 @@ max_heap.add_element(50)
 max_heap.add_element(3)
 max_heap.add_element(30)
 max_heap.add_element(0)
+max_heap.add_element(1)
+max_heap.add_element(2)
+max_heap.add_element(5)
+max_heap.add_element(6)
+max_heap.add_element(25)
+max_heap.add_element(5)
+max_heap.add_element(10)
+max_heap.add_element(20)
+max_heap.add_element(50)
+max_heap.add_element(3)
+max_heap.add_element(30)
+max_heap.add_element(0)
+max_heap.add_element(0)
+max_heap.add_element(25)
 
 
 
-max_heap.print_level_order()
+
+max_heap.print_heap()
