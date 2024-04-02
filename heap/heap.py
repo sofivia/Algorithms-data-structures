@@ -1,12 +1,18 @@
 class Heap:
-    def __init__(self):
-        self.heap = []
+    def __init__(self, nodes_list = None, num_nodes = 2):
+        if not nodes_list:
+            self.heap = [];
+        else:
+            self.heap = nodes_list
+
+        self.nodes = num_nodes
+
 
     def add_element(self, element):
         self.heap.append(element)
         self.heap_to_up(len(self.heap) - 1)
 
-    def peak_remowe(self):
+    def peak_remove(self):
         if len(self.heap) == 0:
             return None
         if len(self.heap) == 1:
@@ -68,6 +74,7 @@ max_heap.add_element(50)
 max_heap.add_element(3)
 max_heap.add_element(30)
 max_heap.add_element(0)
+
 
 
 max_heap.print_level_order()
