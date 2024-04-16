@@ -26,6 +26,32 @@ def get_balance(root):
   
     return get_height(root.left) - get_height(root.right)
 
+def left_rotate(root): 
+  
+    left_node = root.right 
+    left_left_node = left_node.left 
+
+    left_node.left = root
+    root.right = left_left_node
+
+    root.height = max(get_height(root.left), get_height(root.right)) + 1
+    left_node.height = max(get_height(left_node.left), get_height(left_node.right)) + 1
+ 
+    return left_node
+  
+def rightRotate(root): 
+    left_node = root.left 
+    right_left_node = left_node.right 
+  
+    left_node.right = root
+    root.left = right_left_node
+ 
+    root.height = max(get_height(root.left), get_height(root.right)) + 1
+    left_node.height = max(get_height(left_node.left), get_height(left_node.right)) + 1
+
+    return left_node 
+  
+
 def insert(root, key): 
       
     if root is None: 
