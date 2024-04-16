@@ -3,7 +3,7 @@ class Node:
         self.key = key
         self.left = None
         self.right = None
-        self.height = 0
+        self.height = 1
 
 def search(root, key):
     if root is None or root.key == key:
@@ -28,16 +28,16 @@ def get_balance(root):
 
 def left_rotate(root): 
   
-    left_node = root.right 
-    left_left_node = left_node.left 
+    right_node = root.right 
+    left_right_node = right_node.left 
 
-    left_node.left = root
-    root.right = left_left_node
+    right_node.left = root
+    root.right = left_right_node
 
     root.height = max(get_height(root.left), get_height(root.right)) + 1
-    left_node.height = max(get_height(left_node.left), get_height(left_node.right)) + 1
+    right_node.height = max(get_height(right_node.left), get_height(right_node.right)) + 1
  
-    return left_node
+    return right_node
   
 def right_rotate(root): 
     left_node = root.left 
@@ -55,8 +55,8 @@ def right_rotate(root):
 def insert(root, key): 
       
     if root is None: 
-        return root 
-    elif key < root.val: 
+        return Node(key) 
+    elif key < root.key: 
         root.left = insert(root.left, key) 
     else: 
         root.right = insert(root.right, key) 
@@ -101,3 +101,20 @@ def printing(root, pos):
     
 def print_tree(root):
     printing(root, 0)
+
+root = None
+root = insert(root, 20)
+root = insert(root, 37)
+root = insert(root, 38)
+root = insert(root, 1)
+root = insert(root, 2)
+root = insert(root, 30)
+root = insert(root, 40)
+root = insert(root, 35)
+root = insert(root, 36)
+root = insert(root, 8)
+root = insert(root, 10)
+root = insert(root, 35)
+
+print_tree(root)
+
