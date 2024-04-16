@@ -39,7 +39,7 @@ def left_rotate(root):
  
     return left_node
   
-def rightRotate(root): 
+def right_rotate(root): 
     left_node = root.left 
     right_left_node = left_node.right 
   
