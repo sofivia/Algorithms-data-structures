@@ -1,0 +1,5 @@
+init 1 1 R init
+init 0 0 R init
+init _ _ L remove_lsb
+remove_lsb 1 _ * halt
+remove_lsb 0 _ * halt
