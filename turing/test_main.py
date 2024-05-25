@@ -90,17 +90,6 @@ def test_simulate_turing_machine_all_halt_states():
     assert out == expected_output
 
 
-def parse_transitions(transition_data):
-    transition_file = StringIO(transition_data)
-    transitions = {}
-    for line in transition_file:
-        parts = line.strip().split()
-        if len(parts) == 5:
-            state, symbol, new_symbol, direction, new_state = parts
-            transitions[(state, symbol)] = (new_symbol, direction, new_state)
-    return transitions
-
-
 def test_simulate_turing_machine_basic(capfd):
     tape_str = '01'
     transitions = {
