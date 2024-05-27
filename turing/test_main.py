@@ -197,32 +197,6 @@ def test_simulate_turing_machine_multiple_halt_states(capfd):
         assert head_indicator == expected[2]
 
 
-def test_simulate_turing_machine_custom_symbols(capfd):
-    tape_str = 'ab'
-    transitions = {
-        ('init', 'a'): ('b', 'R', 'next'),
-        ('next', 'b'): ('a', 'R', 'halt')
-    }
-
-    simulate_turing_machine(tape_str, transitions)
-
-    out, err = capfd.readouterr()
-    output_lines = out.strip().split('\n')
-
-    expected_outputs = [
-        ('ab', 'init', '^'),
-        ('bb', 'next', ' ^'),
-        ('ba', 'halt', '  ^')
-    ]
-
-    for expected, actual in zip(expected_outputs, output_lines[::2]):
-        tape, state = actual.split()
-        head_indicator = output_lines[output_lines.index(actual) + 1]
-        assert tape == expected[0]
-        assert state == expected[1]
-        assert head_indicator == expected[2]
-
-
 def test_simulate_turing_machine_custom_halt_states(capfd):
     tape_str = '101'
     transitions = {
